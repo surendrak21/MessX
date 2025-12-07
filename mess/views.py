@@ -86,7 +86,7 @@ def register_view(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)   # register ke baad auto login
+            login(request, user)   
             return redirect("home")
     else:
         form = UserCreationForm()
