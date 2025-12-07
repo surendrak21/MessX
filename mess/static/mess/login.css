@@ -1,0 +1,38 @@
+.auth-form {
+    max-width: 350px;
+}
+
+.field {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.field input {
+    padding: 8px;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #1a73e8;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.auth-switch {
+    margin-top: 15px;
+}
+.auth-switch a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+.auth-switch a:hover {
+    text-decoration: underline;
+}

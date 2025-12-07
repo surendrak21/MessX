@@ -1,0 +1,32 @@
+{% extends 'mess/base.html' %}
+{% load static %}
+
+{% block title %}Login | Mess Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mess/login.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h2>Login</h2>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+        <div class="field">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="auth-switch">
+        New user? <a href="{% url 'register' %}">Create an account</a>
+    </p>
+{% endblock %}

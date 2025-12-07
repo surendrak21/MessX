@@ -1,0 +1,95 @@
+{% extends 'mess/base.html' %}
+{% load static %}
+
+{% block title %}Booking | Mess Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mess/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="booking-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Meals</h3>
+        <ul>
+            <li><a href="#lunch-section">Lunch</a></li>
+            <li><a href="#dinner-section">Dinner</a></li>
+        </ul>
+    </div>
+
+    <!-- Main booking area -->
+    <div class="booking-main">
+
+        <!-- Basic menu (placeholder) -->
+        <section class="basic-menu">
+            <h2>Today's Basic Mess Menu</h2>
+            <p>Yaha tum baad me apna actual basic menu doge, hum usko table me dikhayenge.</p>
+            <ul>
+                <li>Roti, Dal, Chawal, Sabzi</li>
+                <li>Salad, Curd (example)</li>
+            </ul>
+        </section>
+
+        <!-- Lunch booking section -->
+        <section id="lunch-section" class="booking-section">
+            <h2>Lunch – Extra Booking</h2>
+            <p>Lunch ke extra items ke liye yaha se booking hogi.</p>
+
+            <form class="booking-form">
+                <div class="field">
+                    <label>Date</label>
+                    <input type="date" name="date">
+                </div>
+
+                <div class="field">
+                    <label>Extra Item</label>
+                    <select name="item">
+                        <option>Chicken</option>
+                        <option>Tawa Paneer</option>
+                        <option>Veg Roll</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" min="1" value="1">
+                </div>
+
+                <button type="button">Book (coming soon)</button>
+            </form>
+        </section>
+
+        <!-- Dinner booking section -->
+        <section id="dinner-section" class="booking-section">
+            <h2>Dinner – Extra Booking</h2>
+            <p>Dinner ke extra items ke liye booking yaha se hogi.</p>
+
+            <form class="booking-form">
+                <div class="field">
+                    <label>Date</label>
+                    <input type="date" name="date">
+                </div>
+
+                <div class="field">
+                    <label>Extra Item</label>
+                    <select name="item">
+                        <option>Chicken</option>
+                        <option>Tawa Paneer</option>
+                        <option>Veg Roll</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" min="1" value="1">
+                </div>
+
+                <button type="button">Book (coming soon)</button>
+            </form>
+        </section>
+
+    </div>
+</div>
+{% endblock %}
