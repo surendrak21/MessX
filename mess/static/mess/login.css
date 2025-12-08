@@ -1,38 +1,109 @@
-.auth-form {
-    max-width: 350px;
-}
-
-.field {
-    margin-bottom: 12px;
+/* Override base layout for auth pages */
+body {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #edf2fb;
+    min-height: 100vh;
 }
 
-.field input {
-    padding: 8px;
+/* Remove base main-container flex */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+
+/* Beautiful Login Box */
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    background: #ffffff;
+    padding: 28px 32px;
+    border-radius: 18px;
+    box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.12);
+    text-align: center;
+}
+
+/* Title & Subtext */
+.auth-title {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.auth-subtitle {
+    margin: 0 0 22px 0;
     font-size: 14px;
+    color: #6b7280;
 }
 
-button {
-    padding: 8px 12px;
+/* Form Style */
+.auth-form {
+    text-align: left;
+    display: grid;
+    gap: 14px;
+}
+
+.field label {
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #374151;
+}
+
+/* Input Styling */
+.field input {
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    width: 100%;
+    outline: none;
+    transition: 0.12s ease;
+}
+
+.field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+}
+
+/* Login Button */
+.primary-btn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    border-radius: 999px;
     border: none;
-    background-color: #1a73e8;
-    color: white;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
     cursor: pointer;
-    border-radius: 4px;
+    font-weight: 500;
+    transition: 0.12s ease;
 }
 
-button:hover {
-    opacity: 0.9;
+.primary-btn:hover {
+    background: #1d4ed8;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.5);
+    transform: translateY(-1px);
 }
 
+/* Bottom Text */
 .auth-switch {
-    margin-top: 15px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #4b5563;
 }
+
 .auth-switch a {
-    color: #1a73e8;
+    color: #2563eb;
     text-decoration: none;
+    font-weight: 500;
 }
+
 .auth-switch a:hover {
     text-decoration: underline;
 }

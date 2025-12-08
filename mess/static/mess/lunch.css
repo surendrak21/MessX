@@ -1,19 +1,30 @@
+/* ==== Layout for Lunch Booking Page ==== */
+
 .booking-container {
     display: flex;
+    gap: 24px;
+    align-items: flex-start;
 }
 
+/* Sidebar */
 .sidebar {
-    width: 180px;
-    margin-right: 20px;
+    width: 160px;
+    background-color: #f3f4ff;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 14px;
 }
 
 .sidebar h3 {
     margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
 }
 
 .sidebar ul {
     list-style: none;
     padding-left: 0;
+    margin: 0;
 }
 
 .sidebar li {
@@ -29,52 +40,189 @@
     text-decoration: underline;
 }
 
+/* Main area */
 .booking-main {
     flex: 1;
 }
 
-.booking-section {
-    margin-top: 25px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
+/* Two-column layout inside main */
+.booking-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
 }
 
+.booking-left {
+    flex: 2;
+}
+
+.booking-right {
+    flex: 1;
+}
+
+/* Basic texts */
+.basic-menu h2,
+.booking-section h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.basic-menu p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Form styling */
 .booking-form {
-    max-width: 400px;
+    margin-top: 10px;
+    margin-bottom: 24px;
 }
 
 .field {
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
+    gap: 4px;
+}
+
+.field label {
+    font-size: 14px;
 }
 
 .field input,
 .field select {
-    padding: 7px;
+    padding: 6px 8px;
     font-size: 14px;
-}
-
-button {
-    padding: 8px 12px;
-    border: none;
-    background-color: #1a73e8;
-    color: white;
-    cursor: pointer;
+    border: 1px solid #d1d5db;
     border-radius: 4px;
 }
 
-button:hover {
-    opacity: 0.9;
+.booking-form button {
+    padding: 8px 16px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
 }
 
+.booking-form button:hover {
+    background-color: #1558b0;
+}
+
+/* Message */
+.message {
+    padding: 8px 10px;
+    background-color: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* Bookings table */
 .booking-table {
-    border-collapse: collapse;
     width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
 }
 
 .booking-table th,
 .booking-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
+    padding: 6px 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.booking-table th {
+    background-color: #f3f4f6;
+    text-align: left;
+}
+
+/* Right side panel: extra items */
+.extra-items-panel {
+    background-color: #f9fafb;
+    border-radius: 8px;
+    padding: 14px 14px 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.extra-items-panel h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+}
+
+.panel-subtitle {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.extra-item-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.extra-item-card {
+    padding: 8px 8px 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+}
+
+.item-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.item-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #047857;
+}
+
+.item-tag {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+.empty-note {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .booking-container {
+        flex-direction: column;
+    }
+
+    .booking-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 12px;
+    }
 }

@@ -1,19 +1,30 @@
+/* ===== Dinner Booking Page ===== */
+
+/* Outer container: sidebar + main */
 .booking-container {
     display: flex;
+    gap: 24px;
+    align-items: flex-start;
 }
 
+/* Sidebar (Meals) */
 .sidebar {
-    width: 180px;
-    margin-right: 20px;
+    width: 170px;
+    background-color: #fef3c7;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
 }
 
 .sidebar h3 {
-    margin-top: 0;
+    margin: 0 0 10px 0;
+    font-size: 16px;
 }
 
 .sidebar ul {
     list-style: none;
     padding-left: 0;
+    margin: 0;
 }
 
 .sidebar li {
@@ -22,59 +33,208 @@
 
 .sidebar a {
     text-decoration: none;
-    color: #1a73e8;
+    color: #b45309;
 }
 
 .sidebar a:hover {
     text-decoration: underline;
 }
 
+/* Main area: 2 columns */
 .booking-main {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* Left column */
+.booking-left {
+    flex: 2;
+}
+
+/* Right column */
+.booking-right {
     flex: 1;
 }
 
-.booking-section {
-    margin-top: 25px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
+/* Basic headings */
+.basic-menu h2,
+.booking-section h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
 }
 
+.basic-menu p {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #4b5563;
+}
+
+/* Form */
 .booking-form {
-    max-width: 400px;
+    margin-top: 8px;
+    margin-bottom: 24px;
 }
 
 .field {
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
+    gap: 4px;
+}
+
+.field label {
+    font-size: 14px;
 }
 
 .field input,
 .field select {
-    padding: 7px;
+    padding: 6px 8px;
     font-size: 14px;
-}
-
-button {
-    padding: 8px 12px;
-    border: none;
-    background-color: #1a73e8;
-    color: white;
-    cursor: pointer;
+    border: 1px solid #d1d5db;
     border-radius: 4px;
+    outline: none;
 }
 
-button:hover {
-    opacity: 0.9;
+.field input:focus,
+.field select:focus {
+    border-color: #ea580c;
 }
 
+.booking-form button {
+    padding: 8px 16px;
+    background-color: #ea580c;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.booking-form button:hover {
+    background-color: #c2410c;
+}
+
+/* Flash message */
+.message {
+    padding: 8px 10px;
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Bookings table */
 .booking-table {
-    border-collapse: collapse;
     width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
 }
 
 .booking-table th,
 .booking-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
+    padding: 6px 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.booking-table th {
+    background-color: #f3f4f6;
+    text-align: left;
+}
+
+/* Right side: extras panel */
+.extra-panel {
+    background-color: #fffbeb;
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    border: 1px solid #fed7aa;
+    position: sticky;
+    top: 80px; /* scroll karega to bhi side me chipka rahega */
+}
+
+.extra-panel h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+}
+
+.panel-subtitle {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: #92400e;
+}
+
+.extra-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.extra-card {
+    padding: 8px 8px 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #fed7aa;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+}
+
+.extra-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.extra-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.extra-price {
+    font-weight: 600;
+    color: #b91c1c;
+}
+
+.extra-tag {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+.empty-note {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 900px) {
+    .booking-container {
+        flex-direction: column;
+    }
+
+    .booking-main {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 12px;
+        margin-left: 12px;
+    }
+
+    .extra-panel {
+        position: static;
+        margin-top: 16px;
+    }
 }

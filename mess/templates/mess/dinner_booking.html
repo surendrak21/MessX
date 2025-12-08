@@ -10,6 +10,7 @@
 {% block content %}
 <div class="booking-container">
 
+    <!-- LEFT SIDE: sidebar -->
     <div class="sidebar">
         <h3>Meals</h3>
         <ul>
@@ -18,71 +19,107 @@
         </ul>
     </div>
 
+    <!-- RIGHT SIDE: main area -->
     <div class="booking-main">
-        <section class="basic-menu">
-            <h2>Today's Basic Mess Menu (Dinner)</h2>
-            <p> dinner menu.</p>
-        </section>
 
-        <section class="booking-section">
-            <h2>Extra Items for Dinner</h2>
+        <!-- 2-column layout: left=form, right=extras -->
+        <div class="booking-left">
 
-            {% if message %}
-                <p class="message">{{ message }}</p>
-            {% endif %}
+            <section class="basic-menu">
+                <h2>Today's Basic Mess Menu (Dinner)</h2>
+                <p>Here you can add today’s standard dinner menu later.</p>
+            </section>
 
-            <form method="post" class="booking-form">
-                {% csrf_token %}
-                <div class="field">
-                    <label>Date</label>
-                    <input type="date" name="date" value="{{ today|date:'Y-m-d' }}">
-                </div>
+            <section class="booking-section">
+                <h2>Extra Items for Dinner</h2>
 
-                <div class="field">
-                    <label>Extra Item</label>
-                    <select name="item">
-                        {% for item in items %}
-                            <option value="{{ item.id }}">
-                                {{ item.name }} – ₹{{ item.price }}
-                            </option>
-                        {% empty %}
-                            <option disabled>No items available</option>
+                {% if message %}
+                    <p class="message">{{ message }}</p>
+                {% endif %}
+
+                <form method="post" class="booking-form">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label>Date</label>
+                        <input type="date" name="date" value="{{ today|date:'Y-m-d' }}">
+                    </div>
+
+                    <div class="field">
+                        <label>Extra Item</label>
+                        <select name="item">
+                            {% for item in items %}
+                                <option value="{{ item.id }}">
+                                    {{ item.name }} – ₹{{ item.price }}
+                                </option>
+                            {% empty %}
+                                <option disabled>No items available</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Quantity</label>
+                        <input type="number" name="quantity" min="1" value="1">
+                    </div>
+
+                    <button type="submit">Book Dinner</button>
+
+
+                </form>
+
+            </section>
+          <!-- RIGHT COLUMN: only extras list -->
+        <div class="booking-right">
+            <section class="extra-panel">
+                <h3>Today’s Dinner Extras</h3>
+                <p class="panel-subtitle">Top items available for dinner today:</p>
+
+                {% if items %}
+                    <ul class="extra-list">
+                        {% for item in items|slice:":5" %}
+                            <li class="extra-card">
+                                <div class="extra-name">{{ item.name }}</div>
+                                <div class="extra-meta">
+                                    <span class="extra-price">₹{{ item.price }}</span>
+                                    <span class="extra-tag">Dinner</span>
+                                </div>
+                            </li>
                         {% endfor %}
-                    </select>
-                </div>
+                    </ul>
+                {% else %}
+                    <p class="empty-note">No extra items configured for dinner.</p>
+                {% endif %}
+            </section>
+        </div>
+    
 
-                <div class="field">
-                    <label>Quantity</label>
-                    <input type="number" name="quantity" min="1" value="1">
-                </div>
+            <section class="booking-section">
+                <h2>Your Today's Dinner Bookings</h2>
+                {% if todays_bookings %}
+                    <table class="booking-table">
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Date</th>
+                            <th>Price</th>
+                        </tr>
+                        {% for b in todays_bookings %}
+                        <tr>
+                            <td>{{ b.item.name }}</td>
+                            <td>{{ b.quantity }}</td>
+                            <td>{{ b.date }}</td>
+                            <td>₹{{ b.item.price|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No booking yet.</p>
+                {% endif %}
+            </section>
 
-                <button type="submit">Book Dinner</button>
-            </form>
-        </section>
+        </div>
 
-        <section class="booking-section">
-            <h2>Your Today's Dinner Bookings</h2>
-            {% if todays_bookings %}
-                <table class="booking-table">
-                    <tr>
-                        <th>Item</th>
-                        <th>Qty</th>
-                        <th>Date</th>
-                        <th>Price</th>
-                    </tr>
-                    {% for b in todays_bookings %}
-                    <tr>
-                        <td>{{ b.item.name }}</td>
-                        <td>{{ b.quantity }}</td>
-                        <td>{{ b.date }}</td>
-                        <td>₹{{ b.item.price|floatformat:2 }}</td>
-                    </tr>
-                    {% endfor %}
-                </table>
-            {% else %}
-                <p>NO booking yet.</p>
-            {% endif %}
-        </section>
+      
     </div>
 </div>
 {% endblock %}
