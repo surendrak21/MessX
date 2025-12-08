@@ -13,7 +13,7 @@ def home(request):
 
 @login_required
 def booking_redirect(request):
-    # Booking tab par click karte hi lunch par bhej do
+   
     return redirect('booking_lunch')
 
 
