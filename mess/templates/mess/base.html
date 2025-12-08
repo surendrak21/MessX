@@ -12,7 +12,7 @@
 </head>
 <body>
 
-<header class="navbar">
+<header class="navbar" >
     <div class="logo">IITK Mess</div>
     <nav class="nav-links">
         <a href="{% url 'home' %}">Home</a>
@@ -30,9 +30,10 @@
 
 
 
-<main class="main-container">
+<main class="main-container home-main">
     {% block content %}{% endblock %}
 </main>
+
 
 <footer class="footer">
     IIT Kanpur Mess Management · 

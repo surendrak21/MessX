@@ -4,6 +4,8 @@ body {
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     background-color: #f4f4f4;
+    display: flex;
+    
 }
 
 /* Navbar */
@@ -33,14 +35,18 @@ body {
 }
 
 /* Main content */
+/* Main content */
 .main-container {
-    max-width: 900px;
-    margin: 30px auto;
-    background-color: white;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 40px 40px;
+    background-color: transparent;  
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
 }
+
 
 /* Footer */
 .footer {
