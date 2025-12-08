@@ -1,22 +1,23 @@
 /* Override base layout for auth pages */
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+
     background: #edf2fb;
     min-height: 100vh;
 }
 
-/* Remove base main-container flex */
+
 .main-container {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 0;
+    min-height: calc(100vh - 120px); 
 }
 
 
-/* Beautiful Login Box */
+
+/*  Login Box */
 .auth-card {
     width: 100%;
     max-width: 380px;
